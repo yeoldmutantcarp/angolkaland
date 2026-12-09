@@ -255,7 +255,7 @@ function showProgress() {
     const items = trackCourses(index + 1);
     const complete = items.filter(courseIsComplete).length;
     const stats = statsForTrack(index + 1);
-    html += '<div class="progress-row"><div><strong>' + escapeHtml(track.name) + '</strong><small>' + complete + " / " + items.length + " kurzus · " + stats.correct + " / " + stats.answered + " helyes válasz</small></div><span>' + (trackIsMastered(index + 1) ? "✦" : "·") + "</span></div>";
+    html += `<div class="progress-row"><div><strong>${escapeHtml(track.name)}</strong><small>${complete} / ${items.length} kurzus · ${stats.correct} / ${stats.answered} helyes válasz</small></div><span>${trackIsMastered(index + 1) ? "✦" : "·"}</span></div>`;
   });
   content.innerHTML = html;
   dialog.showModal();
