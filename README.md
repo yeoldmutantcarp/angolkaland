@@ -1,24 +1,27 @@
-# AngolKaland 🇭🇺🇬🇧
+# AngolKaland — Art Nouveau English Adventure 🇭🇺🇬🇧
 
-A responsive, Hungarian-first English-learning PWA. The public GitHub Pages version is a multi-file JavaScript application, not a single HTML demo.
+A Hungarian-first, responsive English-learning application with a turn-of-the-century Art Nouveau look.
 
-## Included
-- 32 activities across 14 game formats and 8 gradual learning stages (A1 to B2+ signposts).
-- Hungarian instructions, English listening through device speech, word choice, spelling and sentence-order games.
-- XP, local progress, skill-stage tracking and a patient progression gate: at least 3 sessions, 2 different days, 12 answers and 80% accuracy.
-- Mobile/desktop layout and an installable PWA shell.
-- Supabase email/password accounts and cloud progress integration, ready to connect.
+## Curriculum
+- **105 practical courses** arranged in ten gradually advancing tracks, from A1 foundations through B2+ communication.
+- **315 lessons**, **1,890 phrase cards**, **1,260 guided dialogue turns** and **1,260 practice prompts**.
+- The topics include introductions, family, shopping, travel, transport, accommodation, appointments, pharmacy conversations, phone calls, friendships, storytelling, opinions, work, customer service, negotiation, media, technology and advanced conversational fluency.
+- Each course has vocabulary, four-question quizzes and four-turn interactive conversation practice in each of its three lessons.
+- Learners can hear English with device speech playback. Browsers that support speech recognition can fill the reply box from the microphone; typing is always available.
+- Sentence builder has Undo, Clear, duplicate-word handling and punctuation-aware checking.
+- Track completion requires all 30 lessons in its courses to pass both quiz and conversation practice, at least 80% accuracy across 120 questions (or the track's actual question count), and practice on two separate days. Earlier courses remain open for revision.
 
-## Public site
-GitHub Pages URL: https://yeoldmutantcarp.github.io/angolkaland/
+## Checks
+Run `npm install`, then `npm run verify`. The curriculum checker verifies course/lesson/phrase/dialogue structure and the substantive curriculum source line count; Node's test runner covers sentence undo, reset, answer matching and progression gates; Vite builds the production app.
 
-## Connect real accounts
-1. Create a **dedicated Supabase project** for AngolKaland.
-2. Run `supabase/schema.sql` in its SQL Editor.
-3. Add your Project URL and publishable key to `src/config.js` (never use a service-role key in browser code).
-4. In Supabase Auth settings set the Site URL and allowed redirect URL to the GitHub Pages address.
-5. Commit the updated config. The app will show email registration/login and synchronise learner progress.
+## Real accounts and cross-device sync
+The current deployment remains guest-mode until a dedicated Supabase project is configured. Create the project, run `supabase/schema.sql`, then put the project's URL and publishable key in `src/config.js`. Never place a service-role key in browser code. Configure the Supabase Auth Site URL and allowed redirect URL to the deployed domain.
 
-Without those keys, the public site stays in guest mode and saves progress only in that browser on that device. This avoids pretending local storage is a real account system.
+Without those keys, points and progress are saved only in the current browser and device. The application does not claim this is a cloud account.
 
-CEFR levels are friendly learning signposts, not formal certification. Learners can always revisit earlier activities.
+## Deployment
+- Public repository: https://github.com/yeoldmutantcarp/angolkaland
+- Current Vercel URL: https://angolkaland.vercel.app
+- GitHub Pages is not yet enabled for this repository; the Actions workflow is present, but repository permissions prevent the workflow from creating the Pages site automatically.
+
+CEFR labels are teaching signposts, not formal certifications. Completing an app cannot guarantee fluency; learners should also use English with real people.

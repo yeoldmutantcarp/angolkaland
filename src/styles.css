@@ -1,6 +1,912 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap');
-:root{font-family:'DM Sans',sans-serif;color:#203b37;background:#f4f8f3;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#203b37;--muted:#71847c;--green:#227e68;--green2:#dff2e7;--cream:#fffdf7;--line:#e6ece4;--orange:#f0a85a;--shadow:0 14px 40px rgba(37,75,58,.08)}
-*{box-sizing:border-box}body{margin:0;min-width:320px;background:radial-gradient(circle at 15% 0,#e3f4e9 0,transparent 35%),#f4f8f3}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #f4ba6f;outline-offset:2px}.boot{min-height:100vh;display:grid;place-content:center;text-align:center;color:var(--muted)}.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:#227e68;color:white;font:900 25px Nunito;box-shadow:0 8px 18px #227e6830}.topbar{height:78px;padding:0 max(24px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;background:#ffffffc9;border-bottom:1px solid #e7eee7;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font:900 20px Nunito;line-height:1}.brand-accent{color:#2a987c}.brand small{display:block;margin-top:5px;font:700 9px 'DM Sans';letter-spacing:1.6px;color:#91a098}.top-actions{display:flex;align-items:center;gap:8px}.nav-pill,.account-button{border:0;border-radius:30px;padding:11px 16px;color:#52685e;background:transparent;font-weight:700}.nav-pill.active{background:#e4f3e9;color:#247860}.account-button{background:#244c40;color:white;padding:11px 20px}.shell{max-width:1180px;margin:0 auto;padding:40px 24px 54px}.welcome-row{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:26px}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#57917a}.welcome-row h1{font:900 clamp(28px,4vw,40px) Nunito;margin:7px 0}.welcome-row h1 span{font-size:27px}.muted{color:var(--muted);line-height:1.6;margin:0}.xp-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);padding:13px 20px;border-radius:18px;box-shadow:var(--shadow)}.xp-card>span{font-size:26px}.xp-card strong{display:block;font:900 25px Nunito;color:#d78b32}.xp-card small,.journey-info small{display:block;font-size:9px;letter-spacing:1.2px;color:#91a097;font-weight:800}.journey-card{padding:22px 25px;border-radius:24px;background:linear-gradient(120deg,#1e705e,#2e967b);color:white;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 18px 40px #286f5d25;margin-bottom:42px}.journey-info{display:flex;align-items:center;gap:15px}.journey-icon{width:52px;height:52px;display:grid;place-items:center;background:#ffffff20;border-radius:18px;font-size:28px}.journey-info small{color:#c7e9d9}.journey-info h2{font:800 22px Nunito;margin:4px 0}.journey-info p{color:#d3eee1;margin:0;font-size:13px}.journey-stats{width:min(290px,36%)}.level-badge{display:inline-block;border-radius:20px;background:#ffffff24;padding:6px 11px;font-size:11px;font-weight:800;margin-bottom:12px}.progress-track,.round-track{height:8px;background:#ffffff34;border-radius:10px;overflow:hidden}.progress-track i,.round-track i{display:block;height:100%;background:#ffcc75;border-radius:inherit;transition:width .25s}.journey-stats small{display:block;margin-top:7px;color:#e0f0e8;font-size:11px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}.section-head h2{font:900 27px Nunito;margin:4px 0 0}.game-count{font-weight:800;color:#91a097;font-size:11px;letter-spacing:1px}.stage-list{display:grid;gap:22px}.stage-block{padding:21px;border:1px solid #e5ece4;border-radius:22px;background:#ffffffb8;box-shadow:0 8px 25px #395f4910}.stage-block.locked{opacity:.73}.stage-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px}.stage-heading>div{display:flex;align-items:center;gap:12px}.stage-number{width:35px;height:35px;display:grid;place-items:center;background:#e4f3e9;color:#247860;border-radius:12px;font:900 16px Nunito}.stage-heading h3{font:800 17px Nunito;margin:0 0 3px}.stage-heading p{font-size:11px;color:#82948b;margin:0}.stage-heading p span{padding:0 4px}.stage-status{font-size:11px;font-weight:800;color:#4e8e74;background:#edf6ee;padding:7px 10px;border-radius:20px;white-space:nowrap}.locked .stage-status{background:#f0f1ec;color:#929990}.game-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.game-card{position:relative;text-align:left;min-height:135px;border:1px solid #e9eee8;background:#fff;border-radius:17px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .18s,box-shadow .18s,border-color .18s;color:var(--ink)}.game-card:hover:not(:disabled){transform:translateY(-3px);border-color:#9bcbb2;box-shadow:0 12px 25px #286f5d15}.game-card:disabled{cursor:not-allowed;background:#f5f6f3}.game-icon{font-size:22px;margin-bottom:7px}.game-format{font-size:9px;color:#7a9b89;font-weight:800;text-transform:uppercase;letter-spacing:.8px}.game-card strong{font:800 14px Nunito;margin-top:2px}.game-foot{margin-top:auto;padding-top:10px;width:100%;font-size:10px;color:#638274;font-weight:700;display:flex;justify-content:space-between;align-items:center}.game-foot em{font-style:normal;color:#c18432}.gentle-note{margin-top:28px;padding:17px 20px;border-radius:17px;background:#eaf5ed;display:flex;gap:12px;align-items:flex-start;color:#4c6c5b;font-size:13px;line-height:1.65}.gentle-note>span{font-size:20px}.gentle-note p{margin:0}.gentle-note strong{color:#265e4d}footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;display:flex;justify-content:space-between;color:#93a198;font-size:10px}.mode-note{position:fixed;bottom:14px;right:14px;z-index:8;background:#fff4dc;border:1px solid #f5d8a3;color:#93631e;padding:9px 13px;border-radius:12px;font-size:10px;box-shadow:var(--shadow);max-width:300px}.hidden{display:none!important}.modal{border:0;border-radius:25px;padding:27px;width:min(480px,calc(100vw - 30px));color:var(--ink);background:#fffdf8;box-shadow:0 22px 90px #152e2450}.modal::backdrop{background:#1c332b88;backdrop-filter:blur(3px)}.modal h2{font:900 26px Nunito;margin:6px 0 10px}.modal-x{position:absolute;right:18px;top:17px}.modal-x button,.close-round{width:35px;height:35px;border:0;border-radius:50%;background:#f0f4ee;color:#526b5f;font-size:22px}.switcher{display:flex;background:#eff4ee;padding:4px;border-radius:13px;margin:20px 0 14px}.switcher button{flex:1;border:0;background:transparent;padding:10px;border-radius:10px;color:#6f8279;font-weight:700}.switcher .selected{background:white;color:#227e68;box-shadow:0 2px 8px #193b2d13}label{display:grid;gap:7px;font-size:12px;font-weight:700;margin:13px 0}input{padding:13px 14px;border:1px solid #dce8dc;border-radius:12px;background:white;color:var(--ink);width:100%}.primary{border:0;border-radius:13px;background:#227e68;color:white;padding:13px 18px;font-weight:800}.primary:disabled{opacity:.5}.wide{width:100%;margin-top:13px}.small{font-size:11px}.signed-in,.account-preview{padding:15px;border:1px solid var(--line);border-radius:15px;margin:18px 0}.account-preview{display:flex;align-items:center;gap:12px}.account-preview>span{font-size:26px}.account-preview small{display:block;color:var(--muted);margin-top:3px}.game-modal{width:min(610px,calc(100vw - 24px));padding:24px}.game-top{display:flex;justify-content:space-between;align-items:center}.round-track{margin:16px 0 22px;background:#edf2ec}.round-track i{background:#e5ae59}.game-center{text-align:center;padding:10px 8px 5px}.game-emoji{font-size:42px}.game-center h2{font-size:24px}.game-prompt{font:800 21px Nunito;color:#2e7663;margin:22px 0 5px}.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:23px 0}.answer-option{border:1px solid #dce9df;background:#fff;border-radius:13px;padding:14px;color:#29483d;font-weight:700}.answer-option:hover{border-color:#4d9d7d;background:#eff8f1}.listen-button{display:block;width:100%;background:#e5f3e8;border:0;color:#267b61;padding:14px;border-radius:14px;font-weight:800;margin:20px 0}.answer-form{display:flex;gap:9px;margin:22px 0}.answer-form input{flex:1;min-width:0}.answer-form button{white-space:nowrap}.feedback{margin-top:19px;padding:16px;border-radius:16px;text-align:left}.feedback.correct{background:#e9f6ea;color:#2d6c50}.feedback.incorrect{background:#fff2e6;color:#8e6135}.feedback p{margin:8px 0 3px;font-weight:700}.feedback small{opacity:.8}.tile-pool,.tile-board{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:16px 0}.tile-board{min-height:48px;padding:10px;background:#f1f5ef;border-radius:14px}.word-tile{padding:9px 12px;border:1px solid #dce8dc;background:#fff;border-radius:10px;color:#35594b;font-weight:700}.word-tile:disabled{opacity:.35}.result-view{text-align:center;padding:15px 6px}.result-emoji{font-size:56px}.result-view h2{margin:7px 0}.score-ring{width:105px;height:105px;border:7px solid #d9efe0;border-radius:50%;margin:18px auto;display:grid;place-content:center}.score-ring strong{font:900 26px Nunito}.score-ring small{font-size:10px;color:var(--muted)}.result-tip{background:#edf6ed;padding:13px;border-radius:13px;font-size:12px;color:#4a715c;margin:16px 0}.toast{position:fixed;top:90px;left:50%;transform:translateX(-50%) translateY(-15px);opacity:0;pointer-events:none;background:#274d40;color:#fff;padding:12px 18px;border-radius:12px;z-index:20;transition:.2s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.big-xp{font:900 42px Nunito;color:#d98d36;margin:16px 0}.big-xp small{font-size:15px}.progress-line{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.progress-line strong,.progress-line small{display:block}.progress-line small{color:var(--muted);font-size:10px;margin-top:3px}
-@media(max-width:850px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-card{align-items:flex-start;flex-direction:column}.journey-stats{width:100%}.welcome-row{align-items:flex-start}.stage-heading{align-items:flex-start}.stage-heading p{max-width:420px}}
-@media(max-width:560px){.topbar{height:67px;padding:0 14px}.brand{font-size:17px}.top-actions{gap:2px}.nav-pill{padding:9px 10px;font-size:11px}.account-button{padding:9px 12px;font-size:11px}.shell{padding:28px 14px 35px}.welcome-row h1{font-size:29px}.welcome-row .muted{font-size:12px;max-width:240px}.xp-card{padding:9px 12px;gap:7px}.xp-card strong{font-size:21px}.journey-card{padding:18px;border-radius:18px;margin-bottom:32px}.journey-info p{font-size:11px}.section-head h2{font-size:23px}.game-count{font-size:9px}.stage-block{padding:14px;border-radius:17px}.stage-heading{align-items:flex-start}.stage-heading h3{font-size:15px}.stage-heading p{font-size:10px;line-height:1.4}.stage-status{font-size:9px;padding:6px 8px}.game-grid{gap:8px}.game-card{min-height:125px;padding:11px}.game-card strong{font-size:13px}.game-foot{font-size:9px}.gentle-note{font-size:11px;padding:14px}footer{padding:0 14px 25px;font-size:9px;gap:12px}.answer-form{flex-direction:column}.answer-grid{gap:8px}.answer-option{padding:13px 8px;font-size:12px}.mode-note{left:10px;right:10px;bottom:10px;max-width:none;text-align:center}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=IM+Fell+English:ital@0;1&display=swap');
+
+:root {
+  color-scheme: light;
+  --paper: #f3ead8;
+  --paper-light: #fff8e9;
+  --paper-deep: #e8d7b9;
+  --ink: #302c24;
+  --ink-soft: #685b47;
+  --muted: #8e806a;
+  --olive: #46513e;
+  --olive-dark: #303b32;
+  --sage: #79836a;
+  --sage-light: #e5e5d1;
+  --gold: #b38a4a;
+  --gold-light: #dfc58f;
+  --gold-pale: #f0e3c5;
+  --wine: #7a3f39;
+  --wine-light: #f3e0d7;
+  --line: #d7c39c;
+  --shadow: 0 16px 45px rgba(56, 43, 24, .13);
+  font-family: "DM Sans", "Trebuchet MS", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  min-width: 320px;
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.56), transparent 38%),
+    radial-gradient(ellipse at 85% 80%, rgba(195,165,111,.15), transparent 36%),
+    repeating-linear-gradient(0deg, rgba(126,97,54,.022) 0 1px, transparent 1px 5px);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .18;
+  background:
+    radial-gradient(ellipse at 0 0, transparent 0 36px, var(--gold) 37px 38px, transparent 39px),
+    radial-gradient(ellipse at 100% 100%, transparent 0 36px, var(--gold) 37px 38px, transparent 39px);
+  background-size: 110px 110px;
+}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .48; }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #9b7137;
+  outline-offset: 3px;
+}
+a { color: inherit; }
+[hidden], .hidden { display: none !important; }
+.boot {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--muted);
+}
+.topbar {
+  min-height: 86px;
+  padding: 12px max(24px, calc((100vw - 1240px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(180deg, #354236, #29382e);
+  color: #f5e8ca;
+  border-bottom: 4px double var(--gold);
+  box-shadow: 0 4px 18px rgba(41, 38, 27, .22);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  min-width: 0;
+}
+.brand-seal {
+  width: 53px;
+  height: 53px;
+  flex: 0 0 53px;
+  border: 1px solid var(--gold-light);
+  outline: 1px solid rgba(223,197,143,.45);
+  outline-offset: -5px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: var(--gold-light);
+  font: 700 35px "Cormorant Garamond", Georgia, serif;
+}
+.brand-seal i {
+  position: absolute;
+  right: -3px;
+  bottom: 1px;
+  font-style: normal;
+  font-size: 14px;
+  color: #f3dfad;
+}
+.brand-copy strong {
+  display: block;
+  font: 600 31px/ .9 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .3px;
+}
+.brand-copy small {
+  display: block;
+  color: #dbc79d;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  margin-top: 7px;
+  white-space: nowrap;
+}
+.top-actions { display: flex; align-items: center; gap: 7px; }
+.nav-link, .account-button {
+  min-height: 43px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: #eee1c2;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+.nav-link:hover, .nav-link.active {
+  color: #fff8e8;
+  border-color: rgba(222,194,134,.42);
+  background: rgba(235,218,177,.08);
+}
+.account-button {
+  border-color: var(--gold);
+  background: #f1e3c5;
+  color: #344033;
+  box-shadow: inset 0 0 0 2px rgba(91,73,40,.08);
+}
+.account-button:hover { background: #fff4d9; }
+.shell {
+  width: min(1240px, calc(100% - 42px));
+  margin: 0 auto;
+  padding: 34px 0 60px;
+}
+.hero-panel {
+  min-height: 265px;
+  padding: 36px 42px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  overflow: hidden;
+  border: 5px double var(--gold);
+  outline: 1px solid rgba(255,249,228,.75);
+  outline-offset: -13px;
+  background:
+    radial-gradient(circle at 78% 55%, rgba(201,174,121,.20), transparent 24%),
+    linear-gradient(115deg, rgba(255,250,234,.97), rgba(239,225,195,.92));
+  box-shadow: var(--shadow);
+}
+.hero-panel::before, .hero-panel::after {
+  content: "❧";
+  position: absolute;
+  color: rgba(154,116,60,.17);
+  font: 130px "Cormorant Garamond", Georgia, serif;
+  pointer-events: none;
+}
+.hero-panel::before { top: -34px; left: 46%; transform: rotate(-28deg); }
+.hero-panel::after { bottom: -72px; right: 19%; transform: rotate(155deg); }
+.hero-ornament {
+  position: absolute;
+  color: var(--gold);
+  font: 27px "Cormorant Garamond", Georgia, serif;
+  opacity: .85;
+}
+.hero-ornament.top-left { top: 11px; left: 16px; }
+.hero-ornament.top-right { top: 11px; right: 16px; transform: scaleX(-1); }
+.hero-ornament.bottom-left { bottom: 11px; left: 16px; transform: scaleY(-1); }
+.hero-ornament.bottom-right { bottom: 11px; right: 16px; transform: rotate(180deg); }
+.hero-copy { max-width: 720px; position: relative; z-index: 1; }
+.eyebrow {
+  color: #877047;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+.hero-copy h1 {
+  margin: 9px 0 8px;
+  color: #334135;
+  font: 600 clamp(34px, 5vw, 53px)/1 "Cormorant Garamond", Georgia, serif;
+}
+.hero-copy h1 span { color: var(--gold); font-size: .8em; }
+.hero-copy p {
+  max-width: 630px;
+  color: #70634e;
+  font: italic 17px/1.55 "Cormorant Garamond", Georgia, serif;
+}
+.hero-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 23px; }
+.ink-stamp {
+  padding: 7px 12px;
+  border: 1px solid #a8854c;
+  color: #fff6df;
+  background: #59634b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.muted-stamp { color: #62543d; background: transparent; }
+.hero-medallion {
+  width: 165px;
+  height: 165px;
+  flex: 0 0 165px;
+  z-index: 1;
+  border: 2px solid #b28a4e;
+  outline: 1px solid #cdb47f;
+  outline-offset: -10px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #fff9e9 0%, #e9d9b8 76%);
+  box-shadow: inset 0 0 0 5px rgba(255,255,255,.35), 0 7px 18px rgba(69,54,29,.12);
+  color: #4a503e;
+}
+.medallion-flower { font-size: 28px; color: var(--gold); line-height: 1; }
+.hero-medallion strong {
+  margin-top: 3px;
+  font: 700 36px/1 "Cormorant Garamond", Georgia, serif;
+}
+.hero-medallion small {
+  margin-top: 5px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #8b7047;
+}
+.hero-medallion i { font-style: normal; color: var(--gold); font-size: 17px; }
+.welcome-strip {
+  margin: 21px 0 42px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #cbb58b;
+  border-bottom: 1px solid #cbb58b;
+  background: rgba(255,249,234,.54);
+}
+.welcome-current { display: flex; align-items: center; gap: 15px; min-width: 0; }
+.compass-mark {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  color: #f5e3bc;
+  background: var(--olive);
+  border: 2px solid var(--gold);
+  outline: 1px solid rgba(179,138,74,.38);
+  outline-offset: -6px;
+  font-size: 25px;
+}
+.welcome-current small, .welcome-metrics small {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #8f7955;
+}
+.welcome-current h2 {
+  margin: 3px 0 1px;
+  font: 600 24px "Cormorant Garamond", Georgia, serif;
+  color: #374437;
+}
+.welcome-current p { margin: 0; font-size: 11px; color: #80745f; }
+.welcome-metrics { display: flex; align-items: center; gap: 20px; text-align: right; }
+.welcome-metrics strong {
+  display: block;
+  font: 600 22px "Cormorant Garamond", Georgia, serif;
+  color: var(--wine);
+}
+.metric-divider { width: 1px; height: 39px; background: #d4c3a1; }
+.course-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.course-tools h2 {
+  margin: 5px 0 2px;
+  font: 600 34px/1 "Cormorant Garamond", Georgia, serif;
+  color: #374236;
+}
+.course-tools p { margin: 6px 0 0; color: #82745d; font-size: 12px; }
+.search-box {
+  min-width: min(300px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid #cdb78d;
+  background: #fff8e9;
+  color: #91764b;
+}
+.search-box span { font: 25px "Cormorant Garamond", Georgia, serif; }
+.search-box input {
+  width: 100%;
+  min-height: 43px;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 12px;
+}
+.search-box input:focus-visible { outline: 0; }
+.track-list { display: grid; gap: 24px; }
+.track-panel {
+  padding: 22px 22px 20px;
+  border: 3px double #c7ad7b;
+  background: rgba(255,250,237,.72);
+  box-shadow: 0 7px 22px rgba(75,56,30,.07);
+  position: relative;
+}
+.track-panel::before, .track-panel::after {
+  content: "✦";
+  position: absolute;
+  top: 7px;
+  color: #b89a64;
+  font-size: 12px;
+}
+.track-panel::before { left: 8px; }
+.track-panel::after { right: 8px; }
+.track-panel.is-locked { background: rgba(225,216,197,.6); opacity: .82; }
+.track-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin: 1px 0 15px;
+}
+.track-heading-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.track-number {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  color: #f4e5c6;
+  background: var(--olive);
+  font: 600 20px "Cormorant Garamond", Georgia, serif;
+}
+.track-kicker {
+  color: #94794f;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+.track-heading h3 {
+  margin: 2px 0 2px;
+  font: 600 24px/1 "Cormorant Garamond", Georgia, serif;
+  color: #3c4638;
+}
+.track-heading p { margin: 0; color: #81745e; font-size: 11px; }
+.track-summary { min-width: 106px; text-align: right; }
+.track-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border: 1px solid #c7ad7b;
+  color: #72603f;
+  font-size: 9px;
+  letter-spacing: .5px;
+  font-weight: 800;
+}
+.track-summary strong {
+  display: block;
+  margin-top: 5px;
+  color: #5b4830;
+  font: 600 17px "Cormorant Garamond", Georgia, serif;
+}
+.track-summary small { color: #93846d; font-size: 9px; }
+.track-progress {
+  height: 4px;
+  margin: 0 0 15px;
+  background: #e8dcc4;
+}
+.track-progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7d8867, #b28a4e);
+  transition: width .2s ease;
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.course-card {
+  min-height: 150px;
+  padding: 12px 13px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  border: 1px solid #cdb98f;
+  border-top: 4px solid #707b5b;
+  border-radius: 1px;
+  color: #37382e;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.8), transparent 60%),
+    #fdf6e6;
+  box-shadow: 0 4px 9px rgba(71,54,27,.07);
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.course-card:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 18px rgba(71,54,27,.15);
+  background-color: #fff9e9;
+  border-top-color: var(--wine);
+}
+.course-card.is-complete { border-top-color: #a27d3f; background: #f4edda; }
+.course-card:disabled { filter: grayscale(.5); }
+.course-card-top { display: flex; justify-content: space-between; align-items: center; }
+.course-number {
+  color: #9b8052;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.course-rosette { color: #a78346; font-size: 19px; line-height: 1; }
+.course-card strong {
+  margin: 7px 0 4px;
+  color: #394638;
+  font: 600 18px/1.05 "Cormorant Garamond", Georgia, serif;
+}
+.course-description {
+  color: #80745f;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.course-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #e4d6b7;
+  color: #927c59;
+  font-size: 9px;
+}
+.course-card-foot em { color: #6d6649; font-style: normal; font-weight: 800; }
+.track-guidance {
+  margin: 13px 0 0;
+  color: #83745b;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.locked-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  color: #7f725f;
+  font: italic 13px "Cormorant Garamond", Georgia, serif;
+}
+.locked-message span { color: var(--gold); }
+.gentle-note {
+  margin-top: 30px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  border-top: 1px solid #c9b58e;
+  border-bottom: 1px solid #c9b58e;
+  color: #6f634f;
+  background: rgba(239,229,205,.75);
+  font: italic 16px/1.5 "Cormorant Garamond", Georgia, serif;
+}
+.gentle-note span { color: #9d7a43; font-size: 24px; }
+.gentle-note p { margin: 0; }
+.gentle-note strong { color: #48543e; font-style: normal; }
+footer {
+  width: min(1240px, calc(100% - 42px));
+  margin: 0 auto;
+  padding: 0 0 25px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #8a795c;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.mode-note {
+  position: fixed;
+  right: 15px;
+  bottom: 13px;
+  z-index: 12;
+  max-width: 320px;
+  padding: 9px 13px;
+  border: 1px solid #c1a16b;
+  color: #605238;
+  background: #fff4d9;
+  box-shadow: 0 5px 20px rgba(50,35,14,.17);
+  font-size: 10px;
+}
+.modal {
+  width: min(760px, calc(100vw - 24px));
+  max-height: min(90vh, 900px);
+  padding: 30px;
+  overflow: auto;
+  border: 5px double #b6975c;
+  border-radius: 1px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(190,159,101,.13), transparent 34%),
+    repeating-linear-gradient(0deg, rgba(121,96,57,.018) 0 1px, transparent 1px 5px),
+    #fbf3e1;
+  box-shadow: 0 25px 90px rgba(30,25,17,.4);
+}
+.modal::backdrop { background: rgba(34,37,29,.69); backdrop-filter: blur(3px); }
+.modal-close {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b99a63;
+  border-radius: 50%;
+  background: transparent;
+  color: #745b38;
+  font: 24px "Cormorant Garamond", Georgia, serif;
+}
+.modal-close:hover { color: white; background: var(--wine); border-color: var(--wine); }
+.course-modal-heading { padding: 0 42px 15px 0; border-bottom: 1px solid #d7c39c; }
+.modal h2 {
+  margin: 6px 0 7px;
+  color: #374236;
+  font: 600 34px/1 "Cormorant Garamond", Georgia, serif;
+}
+.course-modal-heading p { margin: 0; color: #83745c; font: italic 16px "Cormorant Garamond", Georgia, serif; }
+.course-outcome {
+  margin: 17px 0;
+  padding: 13px 16px;
+  border-left: 3px solid #8a7951;
+  background: #eee4cd;
+}
+.course-outcome span { color: #907144; font-size: 9px; letter-spacing: 1.3px; font-weight: 800; }
+.course-outcome p { margin: 4px 0 0; font: 16px "Cormorant Garamond", Georgia, serif; color: #4d4a3c; }
+.lesson-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.lesson-card {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+  border: 1px solid #cdb98d;
+  background: #fff8e9;
+}
+.lesson-top { display: flex; justify-content: space-between; gap: 4px; color: #9b7a45; font-size: 8px; font-weight: 800; letter-spacing: .8px; }
+.lesson-card h3 { margin: 10px 0 5px; color: #3a4638; font: 600 21px/1.05 "Cormorant Garamond", Georgia, serif; }
+.lesson-card p { margin: 0; color: #7e715b; font-size: 10px; line-height: 1.5; }
+.lesson-meta { margin-top: auto; padding-top: 12px; color: #967c53; font-size: 9px; }
+.lesson-open {
+  width: 100%;
+  min-height: 38px;
+  margin-top: 10px;
+  border: 1px solid #87906c;
+  background: #59664e;
+  color: #fff3d8;
+  font-size: 10px;
+  font-weight: 800;
+}
+.lesson-open:hover { background: #364538; }
+.course-footer-note { margin-top: 17px; color: #86765d; font: italic 14px "Cormorant Garamond", Georgia, serif; }
+.activity-modal { width: min(690px, calc(100vw - 22px)); }
+.activity-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; }
+.activity-top h2 { margin-top: 4px; }
+.modal-intro { color: #7c6c53; font: italic 16px/1.5 "Cormorant Garamond", Georgia, serif; }
+.teacher-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 15px 0;
+  padding: 12px 15px;
+  background: #eee5d0;
+  color: #6d614b;
+  font: italic 14px/1.45 "Cormorant Garamond", Georgia, serif;
+}
+.teacher-note span { color: #9e7943; font-size: 20px; }
+.vocabulary-list { display: grid; gap: 8px; margin: 17px 0; }
+.vocabulary-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 13px;
+  border: 1px solid #e0d0ad;
+  background: rgba(255,250,237,.85);
+}
+.vocabulary-index { color: #aa874d; font: 600 20px "Cormorant Garamond", Georgia, serif; }
+.vocabulary-body { flex: 1; min-width: 0; }
+.vocabulary-body strong { display: block; color: #344236; font: 600 19px "Cormorant Garamond", Georgia, serif; }
+.vocabulary-body span { display: block; color: #7b3e38; font-size: 11px; font-weight: 700; }
+.vocabulary-body small { display: block; margin-top: 4px; color: #897c65; font-size: 9px; line-height: 1.45; }
+.sound-button {
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  border: 1px solid #bda170;
+  border-radius: 50%;
+  color: #6b7452;
+  background: transparent;
+  font-size: 17px;
+}
+.sound-button:hover { color: #fff3d9; background: #5b694f; }
+.lesson-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 17px; }
+.primary-action, .secondary-action {
+  min-height: 46px;
+  padding: 11px 16px;
+  border: 1px solid #a58149;
+  border-radius: 1px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+.primary-action {
+  color: #fff2d3;
+  background: linear-gradient(#667356, #43533f);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.13);
+}
+.primary-action:hover { background: linear-gradient(#4a5d44, #2c3b31); }
+.secondary-action {
+  color: #66543a;
+  background: transparent;
+  border-color: #b8a079;
+}
+.secondary-action:hover { background: #eee2c8; }
+.wide { width: 100%; margin-top: 12px; }
+.completion-checks {
+  margin-top: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #887454;
+  font-size: 10px;
+}
+.round-progress { height: 5px; margin: 14px 0 18px; background: #e5d8bc; }
+.round-progress i { display: block; height: 100%; background: #a88850; transition: width .2s; }
+.quiz-card { text-align: center; padding: 8px 0 0; }
+.quiz-flourish { color: #b58d51; font-size: 26px; }
+.quiz-prompt { margin: 11px 0 5px; color: #384537; font: 600 29px/1.12 "Cormorant Garamond", Georgia, serif; }
+.quiz-help { color: #8b7b63; font: italic 15px "Cormorant Garamond", Georgia, serif; }
+.answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 23px 0; }
+.answer-option {
+  min-height: 54px;
+  padding: 11px;
+  border: 1px solid #c7b287;
+  color: #454536;
+  background: #fff9ec;
+  font: 600 17px "Cormorant Garamond", Georgia, serif;
+}
+.answer-option:hover:not(:disabled) { color: #fff4da; background: #617050; border-color: #617050; }
+.listen-button {
+  min-height: 48px;
+  padding: 11px 18px;
+  border: 1px solid #b38a4a;
+  color: #fff5dc;
+  background: #5b684e;
+  font-size: 12px;
+  font-weight: 800;
+}
+.answer-form { display: flex; gap: 9px; margin: 22px 0; }
+.answer-form input, .reply-label + textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #cdb990;
+  border-radius: 1px;
+  color: #38362e;
+  background: #fffaf0;
+  font-size: 14px;
+}
+.answer-form input { flex: 1; min-width: 0; }
+.answer-form button { white-space: nowrap; }
+.small-note { color: #897b62; font-size: 10px; line-height: 1.5; }
+.sentence-board {
+  min-height: 67px;
+  padding: 11px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px dashed #b69a68;
+  background: rgba(255,249,235,.8);
+}
+.board-placeholder { color: #aa9a7e; font: italic 15px "Cormorant Garamond", Georgia, serif; }
+.selected-word, .word-tile {
+  padding: 8px 11px;
+  border: 1px solid #b79d70;
+  color: #4c4c3c;
+  background: #f4e8ce;
+  font: 600 16px "Cormorant Garamond", Georgia, serif;
+}
+.sentence-pool { min-height: 55px; margin: 13px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.word-tile { background: #fffaf0; }
+.word-tile:hover { background: #e7ddc2; }
+.sentence-controls { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; }
+.sentence-controls .secondary-action, .sentence-controls .primary-action { min-height: 41px; padding: 8px 10px; }
+.answer-feedback {
+  margin-top: 15px;
+  padding: 14px 16px;
+  text-align: left;
+  border-left: 4px solid #71815f;
+  background: #e6e8d8;
+}
+.answer-feedback.incorrect { border-left-color: #9c5949; background: #f2e2d8; }
+.answer-feedback strong { color: #465740; font: 600 20px "Cormorant Garamond", Georgia, serif; }
+.answer-feedback p { margin: 6px 0 2px; font-size: 14px; font-weight: 700; }
+.answer-feedback small { color: #7d7057; }
+.quiz-card .answer-option:disabled { opacity: .62; }
+.result-view { text-align: center; padding: 20px 5px 5px; }
+.result-crest { color: #a9854b; font-size: 49px; line-height: 1.2; }
+.result-view h2 { margin: 6px 0 12px; }
+.score-ring {
+  width: 112px;
+  height: 112px;
+  margin: 17px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 5px double #b28a4d;
+  border-radius: 50%;
+  background: #f1e7d1;
+}
+.score-ring strong { color: #42503d; font: 700 31px "Cormorant Garamond", Georgia, serif; }
+.score-ring small { color: #8c7855; font-size: 8px; letter-spacing: 1px; }
+.result-view p { color: #796c55; font: italic 16px/1.45 "Cormorant Garamond", Georgia, serif; }
+.result-award { color: #876a3f; font-size: 13px; font-weight: 800; }
+.completion-message { padding: 10px; background: #ece8d7; }
+.text-action { margin-top: 10px; border: 0; background: transparent; color: #836a43; text-decoration: underline; }
+.dialogue-stage { display: grid; gap: 13px; }
+.partner-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #c7b185;
+  background: #eee5d1;
+}
+.partner-avatar {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #a88751;
+  color: #f6e8c6;
+  background: #5c674f;
+  font-size: 24px;
+}
+.partner-card > div:nth-child(2) { flex: 1; min-width: 0; }
+.partner-card small, .partner-reply small { color: #92764b; font-size: 8px; letter-spacing: 1.2px; font-weight: 800; }
+.partner-card p, .partner-reply p { margin: 3px 0; color: #344236; font: 600 20px/1.2 "Cormorant Garamond", Georgia, serif; }
+.partner-card span, .partner-reply span { color: #8a7351; font-size: 10px; }
+.learner-instruction { padding: 12px 15px; border-left: 3px solid #9d7a46; background: rgba(255,250,238,.75); }
+.learner-instruction > span { color: #a27c45; }
+.learner-instruction p { display: inline; margin: 0 0 0 6px; color: #4b503d; font: italic 16px "Cormorant Garamond", Georgia, serif; }
+.learner-instruction small { display: block; margin: 5px 0 0 22px; color: #8a7a61; font-size: 10px; }
+.reply-label { display: block; margin: 9px 0 6px; color: #8e7248; font-size: 9px; letter-spacing: 1.1px; font-weight: 800; }
+#conversation-answer {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cdb990;
+  color: #363b31;
+  background: #fffaf0;
+  resize: vertical;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.conversation-tools { display: flex; align-items: center; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+.speech-unavailable { color: #8b7d65; font-size: 10px; }
+.partner-reply { padding: 13px 16px; background: #e6eadc; border-left: 4px solid #71815f; }
+.hint-card, .retry-card { margin-top: 9px; padding: 11px 13px; background: #f0e6ce; color: #6e5734; font-size: 12px; }
+.retry-card { background: #f2e1d7; color: #76463d; }
+.retry-card p { margin: 5px 0; }
+.retry-card small { font-size: 10px; }
+.progress-hero {
+  margin: 18px 0;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid #c7ae7b;
+  background: #efe4ce;
+}
+.progress-hero strong { display: block; color: #785b32; font: 700 45px "Cormorant Garamond", Georgia, serif; }
+.progress-hero small { display: block; color: #92764d; font-size: 9px; letter-spacing: 1.2px; }
+.progress-hero span { display: block; margin-top: 6px; color: #4b593f; font: italic 17px "Cormorant Garamond", Georgia, serif; }
+.progress-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px solid #dfd0b2; }
+.progress-row strong, .progress-row small { display: block; }
+.progress-row strong { color: #40503d; font: 600 18px "Cormorant Garamond", Georgia, serif; }
+.progress-row small { margin-top: 3px; color: #8b7b62; font-size: 9px; }
+.progress-row > span { color: #987440; font-size: 20px; }
+.account-preview { display: flex; align-items: center; gap: 12px; margin: 18px 0; padding: 14px; border: 1px solid #d5c39e; background: #f1e8d5; }
+.account-preview > span { font-size: 26px; }
+.account-preview strong, .account-preview small { display: block; }
+.account-preview small { margin-top: 3px; color: #8a7a61; font-size: 10px; }
+.switcher { display: flex; gap: 6px; margin: 15px 0; padding: 4px; border: 1px solid #d2c19e; background: #f0e6d1; }
+.switcher button { flex: 1; min-height: 40px; border: 1px solid transparent; background: transparent; color: #766548; font-size: 11px; font-weight: 800; }
+.switcher .selected { border-color: #b89b67; color: #f9efd8; background: #59654e; }
+#auth-form label { display: grid; gap: 6px; margin: 12px 0; color: #6f6149; font-size: 11px; font-weight: 800; }
+#auth-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cdb990;
+  color: #343a31;
+  background: #fffaf0;
+}
+.toast {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  transform: translate(-50%, -10px);
+  z-index: 20;
+  max-width: min(560px, calc(100vw - 24px));
+  padding: 11px 17px;
+  border: 1px solid var(--gold);
+  color: #fff2d7;
+  background: #3a4939;
+  box-shadow: var(--shadow);
+  font-size: 11px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 980px) {
+  .course-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-panel { padding: 30px; }
+}
+@media (max-width: 720px) {
+  .topbar { align-items: flex-start; flex-direction: column; gap: 8px; padding: 11px 16px 12px; }
+  .brand-copy strong { font-size: 27px; }
+  .top-actions { width: 100%; justify-content: flex-end; }
+  .nav-link, .account-button { min-height: 39px; padding: 8px 11px; font-size: 10px; }
+  .shell { width: calc(100% - 24px); padding-top: 18px; }
+  .hero-panel { min-height: auto; padding: 30px 23px; }
+  .hero-copy { max-width: none; }
+  .hero-medallion { width: 105px; height: 105px; flex-basis: 105px; }
+  .hero-medallion strong { font-size: 27px; }
+  .medallion-flower { font-size: 18px; }
+  .hero-medallion small { font-size: 6px; }
+  .welcome-strip { align-items: flex-start; flex-direction: column; padding: 15px; }
+  .welcome-metrics { width: 100%; justify-content: space-between; text-align: left; }
+  .course-tools { align-items: flex-start; flex-direction: column; }
+  .search-box { width: 100%; }
+  .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .track-heading { align-items: flex-start; }
+  .track-summary { min-width: 92px; }
+  .lesson-list { grid-template-columns: 1fr; }
+  .lesson-card { min-height: auto; }
+  .lesson-actions { grid-template-columns: 1fr; }
+  .modal { padding: 23px 17px; }
+  footer { width: calc(100% - 24px); flex-direction: column; gap: 7px; }
+}
+@media (max-width: 460px) {
+  .brand-copy small { font-size: 7px; letter-spacing: 1px; }
+  .brand-seal { width: 46px; height: 46px; flex-basis: 46px; }
+  .hero-panel { padding: 28px 16px; align-items: flex-start; }
+  .hero-copy h1 { font-size: 34px; }
+  .hero-copy p { font-size: 15px; }
+  .hero-medallion { width: 79px; height: 79px; flex-basis: 79px; }
+  .hero-medallion strong { font-size: 22px; }
+  .hero-medallion small { font-size: 5px; letter-spacing: .5px; }
+  .hero-medallion i { font-size: 10px; }
+  .hero-actions { gap: 5px; }
+  .ink-stamp { padding: 6px 7px; font-size: 7px; }
+  .course-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .course-card { min-height: 157px; padding: 10px; }
+  .course-card strong { font-size: 16px; }
+  .course-description { font-size: 9px; }
+  .course-card-foot { font-size: 8px; flex-direction: column; align-items: flex-start; }
+  .track-panel { padding: 17px 12px; }
+  .track-heading h3 { font-size: 21px; }
+  .track-heading p { font-size: 9px; }
+  .track-number { width: 34px; height: 34px; flex-basis: 34px; font-size: 17px; }
+  .track-summary { min-width: 77px; }
+  .track-status { font-size: 7px; padding: 4px; }
+  .track-summary strong { font-size: 14px; }
+  .track-summary small { font-size: 8px; }
+  .answer-grid { grid-template-columns: 1fr; gap: 7px; }
+  .answer-form { flex-direction: column; }
+  .answer-form button { width: 100%; }
+  .sentence-controls { grid-template-columns: 1fr 1fr; }
+  .sentence-controls .primary-action { grid-column: 1 / -1; }
+  .partner-card { align-items: flex-start; padding: 11px; }
+  .partner-avatar { width: 35px; height: 35px; flex-basis: 35px; }
+  .partner-card p, .partner-reply p { font-size: 17px; }
+  .completion-checks { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}

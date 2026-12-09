@@ -1,1 +1,17 @@
-{"name":"AngolKaland — English Adventure","short_name":"AngolKaland","start_url":"./","display":"standalone","background_color":"#f4f8f3","theme_color":"#227e68","description":"Hungarian-first English learning through gentle games.","icons":[{"src":"./favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "AngolKaland — The English Adventure Society",
+  "short_name": "AngolKaland",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3ead8",
+  "theme_color": "#354236",
+  "description": "Hungarian-first English learning with 105 practical courses and guided conversation.",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
