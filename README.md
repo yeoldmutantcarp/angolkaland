@@ -1,31 +1,31 @@
 # AngolKaland 🇭🇺🇬🇧
 
-A Hungarian-first English-learning app built with React, Vite and Supabase.
+A Hungarian-first English-learning app for adults who want calm, practical English lessons.
 
-## Source code
+## Current project status
 
-The complete application source is in [AngolKaland-source.zip](./AngolKaland-source.zip). Extract it, then follow the setup in `AngolKaland/README.md`.
+The current application source is provided as the **AngolKaland.zip** package in the project conversation. The full source package has not yet been committed into this GitHub repository, and no public production deployment is configured.
 
-## Included
+## Included in the source package
 
-- Responsive React app for phone, tablet and desktop.
-- 32 activities in 14 game formats, across 24 skills.
+- Responsive React application for phones, tablets and computers.
+- 32 activities using 14 game formats across 24 practical English skills.
 - Eight gradual stages from preparatory English through B2-level material.
-- XP, achievements and saved learner progress.
-- Supabase email/password authentication and PostgreSQL Row Level Security migration.
-- Installable app shell and optional browser speech playback.
+- XP, achievements, learner profile and saved learning state.
+- Supabase email/password authentication integration and PostgreSQL Row Level Security migration.
+- Installable PWA shell, offline-friendly lesson caching and optional speech playback.
 
-## Important: connect the backend before using real accounts
+## Backend setup required for real accounts
 
-Create a **dedicated Supabase project**, run the SQL migration in `AngolKaland/supabase/migrations/`, and configure these frontend environment variables in your hosting provider:
+Before real accounts and cross-device progress can work, create a **dedicated Supabase project**, run the migration in `AngolKaland/supabase/migrations/`, and set these frontend environment variables in the hosting provider:
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
 
-Never use a Supabase service-role key in browser code. See the bundled README for full setup instructions.
+Never put a Supabase service-role key in browser code. The SQL migration applies ownership-based Row Level Security and keeps XP awarding server-side.
 
-## Learning progression
+## Patient learning progression
 
-XP alone does not unlock harder content. Learners also need at least three attempts on a skill, practice across two separate days, 12 or more answered questions and at least 80% accuracy. Earlier lessons remain available for revision.
+XP alone does not advance a learner. Each level also requires demonstrated skill mastery: at least three attempts, practice on two different days, at least 12 answered questions and 80% accuracy. Earlier lessons remain available for revision, with no countdown timer pushing the learner forward.
 
-The CEFR labels are learning signposts, not formal certification.
+CEFR labels are approximate learning signposts, not formal certification.
