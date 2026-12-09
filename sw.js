@@ -1,4 +1,4 @@
-const CACHE="angolkaland-art-nouveau-v5";
+const CACHE="angolkaland-firebase-auth-v6";
 const SHELL=["./","./index.html","./src/app.js","./src/learning.js","./src/curriculum.js","./src/styles.css","./src/config.js","./manifest.webmanifest","./favicon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

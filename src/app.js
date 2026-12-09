@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
+import { FIREBASE_CONFIG, FIREBASE_CONFIGURED } from "./config.js";
 import { COURSES, TRACKS, findCourse } from "./curriculum.js";
 import {
   normaliseAnswer, createSentenceState, addSentenceToken, undoSentenceToken,
@@ -14,9 +14,12 @@ const INITIAL = {
   courseProgress: {},
   lastDay: ""
 };
-let state = loadState();
-let supabase = null;
+let firebaseAuth = null;
+let firebaseDb = null;
+let firebaseModules = null;
 let currentUser = null;
+let activeStorageKey = "angolkaland-progress";
+let state = loadState(activeStorageKey);
 let authMode = "signup";
 let currentCourse = null;
 let currentLessonIndex = 0;
@@ -29,9 +32,9 @@ const $ = (selector, base = document) => base.querySelector(selector);
 const $$ = (selector, base = document) => Array.from(base.querySelectorAll(selector));
 const root = $("#app");
 
-function loadState() {
+function loadState(storageKey = "angolkaland-progress") {
   try {
-    const saved = JSON.parse(localStorage.getItem("angolkaland-progress") || "{}");
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
     return {
       ...INITIAL,
       ...saved,
@@ -46,7 +49,7 @@ function loadState() {
 
 function saveState() {
   try {
-    localStorage.setItem("angolkaland-progress", JSON.stringify(state));
+    localStorage.setItem(activeStorageKey, JSON.stringify(state));
   } catch (error) {
     console.warn("Local progress could not be saved:", error);
     toast("A böngésző nem tudta elmenteni a haladást. Ellenőrizd a szabad tárhelyet.");
@@ -219,7 +222,7 @@ function render() {
   html += '<dialog id="activity-dialog" class="modal activity-modal"><div id="activity-content"></div></dialog>';
   html += '<dialog id="progress-dialog" class="modal parchment-modal"><div id="progress-content"></div></dialog>';
   html += '<dialog id="auth-dialog" class="modal parchment-modal"><div id="auth-content"></div></dialog>';
-  html += '<div class="mode-note' + (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY ? " hidden" : "") + '">Vendég mód · A haladás ezen a böngészőn mentődik.</div>';
+  html += '<div class="mode-note' + (FIREBASE_CONFIGURED ? " hidden" : "") + '">Vendég mód · A haladás ezen a böngészőn mentődik.</div>';
   root.innerHTML = html;
 
   $$(".nav-link").forEach(button => button.addEventListener("click", () => {
@@ -446,16 +449,6 @@ function checkQuizAnswer(correct, question) {
   });
 }
 
-async function awardPoints(activityId, points) {
-  if (!supabase || !currentUser) return;
-  const { data, error } = await supabase.rpc("record_game_completion", {
-    p_game_id: activityId,
-    p_points: points
-  });
-  if (error) throw error;
-  if (typeof data === "number") state.xp = data;
-}
-
 async function finishQuiz() {
   const session = quizSession;
   const course = session.course;
@@ -485,12 +478,10 @@ async function finishQuiz() {
   state.completed[course.id] = courseIsComplete(course);
   saveState();
   try {
-    await awardPoints(course.id + "-lesson-" + (currentLessonIndex + 1) + "-quiz", score * 5);
     await cloudSave();
-    saveState();
   } catch (error) {
     console.warn("Quiz cloud sync failed:", error);
-    if (currentUser) toast("A kvíz helyben elmentve. A felhőszinkron még nem sikerült.");
+    if (currentUser) toast("A kvíz helyben elmentve, de a felhőszinkron most nem sikerült.");
   }
   const passed = score >= 3;
   const content = $("#activity-content");
@@ -651,12 +642,10 @@ async function finishConversation() {
   state.lastDay = day;
   saveState();
   try {
-    if (passed) await awardPoints(course.id + "-lesson-" + (currentLessonIndex + 1) + "-talk", 20);
     await cloudSave();
-    saveState();
   } catch (error) {
     console.warn("Conversation cloud sync failed:", error);
-    if (currentUser) toast("A beszélgetés helyben elmentve. A felhőszinkron később újrapróbálható.");
+    if (currentUser) toast("A beszélgetés helyben elmentve, de a felhőszinkron most nem sikerült.");
   }
   const content = $("#activity-content");
   const finished = courseIsComplete(course);
@@ -677,82 +666,148 @@ async function finishConversation() {
   $("#retry-conversation").addEventListener("click", startConversation);
 }
 
+function firebaseAuthError(error) {
+  const code = error?.code || "";
+  const messages = {
+    "auth/invalid-email": "Ez az e-mail-cím nem tűnik érvényesnek.",
+    "auth/email-already-in-use": "Ehhez az e-mail-címhez már tartozik fiók. Próbálj belépni.",
+    "auth/weak-password": "Válassz erősebb, legalább 8 karakteres jelszót.",
+    "auth/user-disabled": "Ezt a fiókot letiltották. Kérj segítséget a fiók kezelőjétől.",
+    "auth/user-not-found": "Nem található ilyen fiók. Ellenőrizd az e-mail-címet.",
+    "auth/wrong-password": "A jelszó nem megfelelő. Próbáld újra.",
+    "auth/invalid-credential": "Az e-mail-cím vagy a jelszó nem megfelelő.",
+    "auth/too-many-requests": "Túl sok próbálkozás történt. Próbáld meg később.",
+    "auth/network-request-failed": "Nem sikerült kapcsolódni. Ellenőrizd az internetkapcsolatot.",
+    "auth/operation-not-allowed": "Az e-mailes belépés nincs bekapcsolva a Firebase-projektben."
+  };
+  return messages[code] || error?.message || "Nem sikerült a művelet. Próbáld újra.";
+}
+
+async function ensureFirebase() {
+  if (firebaseAuth && firebaseDb && firebaseModules) return firebaseModules;
+  const version = "13.4.0";
+  const [appModule, authModule, firestoreModule] = await Promise.all([
+    import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`),
+    import(`https://www.gstatic.com/firebasejs/${version}/firebase-auth.js`),
+    import(`https://www.gstatic.com/firebasejs/${version}/firebase-firestore.js`)
+  ]);
+  const firebaseApp = appModule.getApps().length
+    ? appModule.getApp()
+    : appModule.initializeApp(FIREBASE_CONFIG);
+  firebaseAuth = authModule.getAuth(firebaseApp);
+  await authModule.setPersistence(firebaseAuth, authModule.browserLocalPersistence);
+  firebaseDb = firestoreModule.getFirestore(firebaseApp);
+  firebaseModules = { ...authModule, ...firestoreModule };
+  return firebaseModules;
+}
+
 function showAuth() {
   const dialog = $("#auth-dialog");
   const content = $("#auth-content");
-  const ready = Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
+  const ready = FIREBASE_CONFIGURED;
   let html = '<button class="modal-close" id="auth-close" aria-label="Bezárás">×</button>';
   html += '<div class="eyebrow">ANGOLKALAND-FIÓK</div>';
   if (!ready) {
-    html += "<h2>Vendégkönyv</h2><p class=\"modal-intro\">A kurzusok, pontok és haladás már kipróbálható. A valódi e-mailes fiókokhoz még szükséges a Supabase adatbázis kulcsainak beállítása.</p>";
-    html += '<div class="account-preview"><span>♙</span><div><strong>' + escapeHtml(state.name) + '</strong><small>A haladás ezen a böngészőn és eszközön mentődik.</small></div></div>';
-    html += '<p class="small-note">A felhőfiók funkció nem aktív, amíg a backend nincs konfigurálva.</p>';
+    html += "<h2>A fiók beállítása</h2><p class=\"modal-intro\">Az e-mailes fiókokhoz egy ingyenes Firebase-projekt webes konfigurációját kell beilleszteni a <code>src/config.js</code> fájlba. A pontos lépéseket a GitHubon található FIREBASE_SETUP.md fájl ismerteti.</p>";
+    html += '<div class="account-preview"><span>♙</span><div><strong>' + escapeHtml(state.name) + '</strong><small>A jelenlegi haladás ezen a böngészőn mentődik.</small></div></div>';
+    html += '<p class="small-note">A fiók még nincs aktiválva. A Firebase beállításáig vendég módban használhatod a leckéket.</p>';
   } else if (currentUser) {
-    html += "<h2>Üdv újra!</h2><p>" + escapeHtml(currentUser.email || "Bejelentkezve") + '</p><button class="primary-action wide" id="signout">Kijelentkezés</button>';
+    html += "<h2>Üdv újra!</h2><p>" + escapeHtml(currentUser.email || "Bejelentkezve") + '</p><p class="small-note">A tanulási haladás ehhez a fiókhoz szinkronizálódik.</p><button class="primary-action wide" id="signout">Kijelentkezés</button>';
   } else {
     html += "<h2>" + (authMode === "signup" ? "Új tanulói fiók" : "Belépés") + "</h2>";
     html += '<div class="switcher"><button id="signup-tab" class="' + (authMode === "signup" ? "selected" : "") + '">Regisztráció</button><button id="signin-tab" class="' + (authMode === "signin" ? "selected" : "") + '">Belépés</button></div>';
     html += '<form id="auth-form"><label>E-mail cím<input name="email" type="email" autocomplete="email" required></label>';
     html += '<label>Jelszó<input name="password" type="password" minlength="8" autocomplete="' + (authMode === "signup" ? "new-password" : "current-password") + '" required></label>';
-    html += '<label>Megjelenő név<input name="name" maxlength="32" value="' + escapeHtml(state.name) + '" autocomplete="nickname"></label>';
-    html += '<button class="primary-action wide" type="submit">' + (authMode === "signup" ? "Fiók létrehozása" : "Belépés") + '</button><p id="auth-message" class="small-note"></p></form>';
+    if (authMode === "signup") {
+      html += '<label>Megjelenő név<input name="name" maxlength="32" value="' + escapeHtml(state.name) + '" autocomplete="nickname" required></label>';
+    }
+    html += '<button class="primary-action wide" type="submit">' + (authMode === "signup" ? "Fiók létrehozása" : "Belépés") + '</button>';
+    if (authMode === "signin") html += '<button class="text-action" type="button" id="password-reset">Elfelejtett jelszó?</button>';
+    html += '<p id="auth-message" class="small-note" role="status" aria-live="polite"></p></form>';
   }
   content.innerHTML = html;
   dialog.showModal();
+
   $("#auth-close").addEventListener("click", () => dialog.close());
   $("#signup-tab")?.addEventListener("click", () => { authMode = "signup"; dialog.close(); showAuth(); });
   $("#signin-tab")?.addEventListener("click", () => { authMode = "signin"; dialog.close(); showAuth(); });
+
   $("#signout")?.addEventListener("click", async () => {
-    await supabase.auth.signOut();
-    currentUser = null;
-    dialog.close();
-    render();
+    try {
+      await firebaseModules.signOut(firebaseAuth);
+      dialog.close();
+    } catch (error) {
+      toast(firebaseAuthError(error));
+    }
   });
+
+  $("#password-reset")?.addEventListener("click", async () => {
+    const email = $("#auth-form input[name=email]")?.value.trim();
+    const message = $("#auth-message");
+    if (!email) {
+      message.textContent = "Előbb írd be az e-mail-címedet.";
+      return;
+    }
+    try {
+      const api = await ensureFirebase();
+      await api.sendPasswordResetEmail(firebaseAuth, email);
+      message.textContent = "Elküldtük a jelszó-visszaállító e-mailt. Nézd meg a beérkező leveleidet.";
+    } catch (error) {
+      message.textContent = firebaseAuthError(error);
+    }
+  });
+
   $("#auth-form")?.addEventListener("submit", async event => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const email = form.get("email");
-    const password = form.get("password");
-    const name = String(form.get("name") || "Kalandor").slice(0, 32);
+    const email = String(form.get("email") || "").trim();
+    const password = String(form.get("password") || "");
+    const name = String(form.get("name") || state.name || "Kalandor").trim().slice(0, 32);
     const message = $("#auth-message");
+    const submit = $('button[type="submit"]', event.currentTarget);
     message.textContent = "Kapcsolódás…";
+    submit.disabled = true;
     try {
-      if (!supabase) {
-        const module = await import("https://esm.sh/@supabase/supabase-js@2.90.1");
-        supabase = module.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      const api = await ensureFirebase();
+      let credential;
+      if (authMode === "signup") {
+        credential = await api.createUserWithEmailAndPassword(firebaseAuth, email, password);
+        await api.updateProfile(credential.user, { displayName: name });
+      } else {
+        credential = await api.signInWithEmailAndPassword(firebaseAuth, email, password);
       }
-      const response = authMode === "signup"
-        ? await supabase.auth.signUp({ email, password, options: { data: { display_name: name } } })
-        : await supabase.auth.signInWithPassword({ email, password });
-      if (response.error) throw response.error;
-      if (!response.data.session && authMode === "signup") {
-        message.textContent = "Nézd meg az e-mailjeidet, és erősítsd meg a címedet.";
-        return;
+      currentUser = credential.user;
+      activeStorageKey = `angolkaland-progress-${currentUser.uid}`;
+      state = loadState(activeStorageKey);
+      state.name = currentUser.displayName || name || state.name;
+      try {
+        await cloudLoad();
+      } catch (syncError) {
+        console.warn("Initial progress sync failed:", syncError);
+        toast("A belépés sikerült, de a haladás szinkronizálása nem. A helyi mentés megmaradt.");
       }
-      currentUser = response.data.user;
-      state.name = name;
-      await cloudLoad();
+      saveState();
       dialog.close();
       render();
     } catch (error) {
-      message.textContent = error.message || "Nem sikerült a belépés. Próbáld újra.";
+      message.textContent = firebaseAuthError(error);
+      submit.disabled = false;
     }
   });
 }
 
 async function cloudLoad() {
-  if (!supabase || !currentUser) return;
-  const { data, error } = await supabase.from("profiles")
-    .select("display_name,total_xp,progress")
-    .eq("id", currentUser.id)
-    .maybeSingle();
-  if (error) throw error;
-  if (data) {
-    state.name = data.display_name || state.name;
-    state.xp = Math.max(state.xp, data.total_xp || 0);
-    state.stages = data.progress?.stages || state.stages;
-    state.completed = data.progress?.completed || state.completed;
-    state.courseProgress = data.progress?.courseProgress || state.courseProgress;
+  if (!firebaseDb || !currentUser || !firebaseModules) return;
+  const profileRef = firebaseModules.doc(firebaseDb, "users", currentUser.uid);
+  const snapshot = await firebaseModules.getDoc(profileRef);
+  if (snapshot.exists()) {
+    const data = snapshot.data();
+    state.name = currentUser.displayName || data.displayName || state.name;
+    state.xp = Number(data.xp) || 0;
+    state.stages = data.stages || {};
+    state.completed = data.completed || {};
+    state.courseProgress = data.courseProgress || {};
+    state.lastDay = data.lastDay || "";
     saveState();
   } else {
     await cloudSave();
@@ -760,38 +815,41 @@ async function cloudLoad() {
 }
 
 async function cloudSave() {
-  if (!supabase || !currentUser) return;
-  const { error } = await supabase.from("profiles").upsert({
-    id: currentUser.id,
-    display_name: state.name,
-    progress: {
-      stages: state.stages,
-      completed: state.completed,
-      courseProgress: state.courseProgress
-    }
-  });
-  if (error) throw error;
+  if (!firebaseDb || !currentUser || !firebaseModules) return;
+  const profileRef = firebaseModules.doc(firebaseDb, "users", currentUser.uid);
+  await firebaseModules.setDoc(profileRef, {
+    displayName: state.name,
+    xp: state.xp,
+    stages: state.stages,
+    completed: state.completed,
+    courseProgress: state.courseProgress,
+    lastDay: state.lastDay,
+    updatedAt: firebaseModules.serverTimestamp()
+  }, { merge: true });
 }
 
 async function initAuth() {
-  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return;
+  if (!FIREBASE_CONFIGURED) return;
   try {
-    const module = await import("https://esm.sh/@supabase/supabase-js@2.90.1");
-    supabase = module.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-    const { data, error } = await supabase.auth.getSession();
-    if (error) throw error;
-    currentUser = data.session?.user || null;
-    if (currentUser) await cloudLoad();
-    supabase.auth.onAuthStateChange(async (_event, session) => {
-      currentUser = session?.user || null;
+    const api = await ensureFirebase();
+    api.onAuthStateChanged(firebaseAuth, async user => {
+      currentUser = user || null;
+      activeStorageKey = user ? `angolkaland-progress-${user.uid}` : "angolkaland-progress";
+      state = loadState(activeStorageKey);
       if (currentUser) {
-        try { await cloudLoad(); } catch (error) { console.warn(error); }
+        state.name = currentUser.displayName || state.name;
+        try {
+          await cloudLoad();
+        } catch (error) {
+          console.warn("Account progress could not be loaded:", error);
+          toast("A fiókba beléptél, de a tanulási adatok nem szinkronizálódtak.");
+        }
       }
+      saveState();
       render();
     });
-    render();
   } catch (error) {
-    console.warn("Account service is not available:", error);
+    console.warn("Firebase account service is not available:", error);
     toast("A fiókszolgáltatás jelenleg nem érhető el. Vendég módban folytathatod.");
   }
 }
