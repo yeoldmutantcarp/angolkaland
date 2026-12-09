@@ -806,7 +806,7 @@ function showAuth() {
       }
       await appwriteAccount.createEmailPasswordSession({ email, password });
       currentUser = await appwriteAccount.get();
-      activeStorageKey = \`angolkaland-progress-\${currentUser.$id}\`;
+      activeStorageKey = `angolkaland-progress-${currentUser.$id}`;
       state = loadState(activeStorageKey);
       state.name = currentUser.name || name || state.name;
       if (authMode === "signup") await cloudSave();
@@ -859,7 +859,7 @@ async function initAuth() {
     await ensureAppwrite();
     try {
       currentUser = await appwriteAccount.get();
-      activeStorageKey = \`angolkaland-progress-\${currentUser.$id}\`;
+      activeStorageKey = `angolkaland-progress-${currentUser.$id}`;
       state = loadState(activeStorageKey);
       state.name = currentUser.name || state.name;
       await cloudLoad();
@@ -884,11 +884,6 @@ async function initAuth() {
 render();
 initAuth();
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline cache registration failed:", error));
-  });
-}
-
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline cache registration failed:", error));
   });
