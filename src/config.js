@@ -1,16 +1,11 @@
-// Firebase web app configuration. These are public client settings.
-// Copy apiKey, authDomain, projectId and appId from Firebase Console > Project settings > Your apps.
-// Never put a service-account private key or Admin SDK credential in this file.
-export const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
-};
+// Appwrite Cloud Free project configuration.
+// Choose the Sydney region for a nearby service location.
+// Copy the Project ID from Appwrite Console > Project > Settings.
+export const APPWRITE_ENDPOINT = "https://syd.cloud.appwrite.io/v1";
+export const APPWRITE_PROJECT_ID = "";
 
-export const FIREBASE_CONFIGURED = [
-  FIREBASE_CONFIG.apiKey,
-  FIREBASE_CONFIG.authDomain,
-  FIREBASE_CONFIG.projectId,
-  FIREBASE_CONFIG.appId
-].every(value => typeof value === "string" && value.trim().length > 0);
+export const APPWRITE_CONFIGURED =
+  typeof APPWRITE_ENDPOINT === "string" &&
+  APPWRITE_ENDPOINT.startsWith("https://") &&
+  typeof APPWRITE_PROJECT_ID === "string" &&
+  APPWRITE_PROJECT_ID.trim().length > 0;
