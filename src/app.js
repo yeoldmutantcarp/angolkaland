@@ -1,4 +1,4 @@
-import { FIREBASE_CONFIG, FIREBASE_CONFIGURED } from "./config.js";
+import { APPWRITE_ENDPOINT, APPWRITE_PROJECT_ID, APPWRITE_CONFIGURED } from "./config.js";
 import { COURSES, TRACKS, findCourse } from "./curriculum.js";
 import {
   normaliseAnswer, createSentenceState, addSentenceToken, undoSentenceToken,
@@ -14,9 +14,10 @@ const INITIAL = {
   courseProgress: {},
   lastDay: ""
 };
-let firebaseAuth = null;
-let firebaseDb = null;
-let firebaseModules = null;
+let appwriteAccount = null;
+let appwriteSdk = null;
+let recoveryUserId = "";
+let recoveryMode = false;
 let currentUser = null;
 let activeStorageKey = "angolkaland-progress";
 let state = loadState(activeStorageKey);
@@ -222,7 +223,7 @@ function render() {
   html += '<dialog id="activity-dialog" class="modal activity-modal"><div id="activity-content"></div></dialog>';
   html += '<dialog id="progress-dialog" class="modal parchment-modal"><div id="progress-content"></div></dialog>';
   html += '<dialog id="auth-dialog" class="modal parchment-modal"><div id="auth-content"></div></dialog>';
-  html += '<div class="mode-note' + (FIREBASE_CONFIGURED ? " hidden" : "") + '">Vendég mód · A haladás ezen a böngészőn mentődik.</div>';
+  html += '<div class="mode-note' + (APPWRITE_CONFIGURED ? " hidden" : "") + '">Vendég mód · A haladás ezen a böngészőn mentődik.</div>';
   root.innerHTML = html;
 
   $$(".nav-link").forEach(button => button.addEventListener("click", () => {
@@ -666,78 +667,83 @@ async function finishConversation() {
   $("#retry-conversation").addEventListener("click", startConversation);
 }
 
-function firebaseAuthError(error) {
-  const code = error?.code || "";
+function appwriteAuthError(error) {
+  const code = error?.type || error?.code || "";
   const messages = {
-    "auth/invalid-email": "Ez az e-mail-cím nem tűnik érvényesnek.",
-    "auth/email-already-in-use": "Ehhez az e-mail-címhez már tartozik fiók. Próbálj belépni.",
-    "auth/weak-password": "Válassz erősebb, legalább 8 karakteres jelszót.",
-    "auth/user-disabled": "Ezt a fiókot letiltották. Kérj segítséget a fiók kezelőjétől.",
-    "auth/user-not-found": "Nem található ilyen fiók. Ellenőrizd az e-mail-címet.",
-    "auth/wrong-password": "A jelszó nem megfelelő. Próbáld újra.",
-    "auth/invalid-credential": "Az e-mail-cím vagy a jelszó nem megfelelő.",
-    "auth/too-many-requests": "Túl sok próbálkozás történt. Próbáld meg később.",
-    "auth/network-request-failed": "Nem sikerült kapcsolódni. Ellenőrizd az internetkapcsolatot.",
-    "auth/operation-not-allowed": "Az e-mailes belépés nincs bekapcsolva a Firebase-projektben."
+    user_already_exists: "Ehhez az e-mail-címhez már tartozik fiók. Próbálj belépni.",
+    user_invalid_credentials: "Az e-mail-cím vagy a jelszó nem megfelelő.",
+    user_invalid_email: "Ez az e-mail-cím nem tűnik érvényesnek.",
+    user_password_too_short: "Válassz legalább 8 karakteres jelszót.",
+    user_invalid_token: "A kód helytelen vagy lejárt. Kérj egy új kódot.",
+    general_rate_limit_exceeded: "Túl sok próbálkozás történt. Próbáld meg később.",
+    general_argument_invalid: "Ellenőrizd a megadott adatokat, majd próbáld újra."
   };
   return messages[code] || error?.message || "Nem sikerült a művelet. Próbáld újra.";
 }
 
-async function ensureFirebase() {
-  if (firebaseAuth && firebaseDb && firebaseModules) return firebaseModules;
-  const version = "13.4.0";
-  const [appModule, authModule, firestoreModule] = await Promise.all([
-    import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`),
-    import(`https://www.gstatic.com/firebasejs/${version}/firebase-auth.js`),
-    import(`https://www.gstatic.com/firebasejs/${version}/firebase-firestore.js`)
-  ]);
-  const firebaseApp = appModule.getApps().length
-    ? appModule.getApp()
-    : appModule.initializeApp(FIREBASE_CONFIG);
-  firebaseAuth = authModule.getAuth(firebaseApp);
-  await authModule.setPersistence(firebaseAuth, authModule.browserLocalPersistence);
-  firebaseDb = firestoreModule.getFirestore(firebaseApp);
-  firebaseModules = { ...authModule, ...firestoreModule };
-  return firebaseModules;
+async function ensureAppwrite() {
+  if (appwriteAccount && appwriteSdk) return appwriteSdk;
+  if (!APPWRITE_CONFIGURED) throw new Error("Az Appwrite projekt még nincs konfigurálva.");
+  const sdk = await import("https://cdn.jsdelivr.net/npm/appwrite@29.0.0/+esm");
+  const client = new sdk.Client()
+    .setEndpoint(APPWRITE_ENDPOINT)
+    .setProject(APPWRITE_PROJECT_ID);
+  appwriteAccount = new sdk.Account(client);
+  appwriteSdk = sdk;
+  return sdk;
 }
 
 function showAuth() {
   const dialog = $("#auth-dialog");
   const content = $("#auth-content");
-  const ready = FIREBASE_CONFIGURED;
+  const ready = APPWRITE_CONFIGURED;
   let html = '<button class="modal-close" id="auth-close" aria-label="Bezárás">×</button>';
   html += '<div class="eyebrow">ANGOLKALAND-FIÓK</div>';
   if (!ready) {
-    html += "<h2>A fiók beállítása</h2><p class=\"modal-intro\">Az e-mailes fiókokhoz egy ingyenes Firebase-projekt webes konfigurációját kell beilleszteni a <code>src/config.js</code> fájlba. A pontos lépéseket a GitHubon található FIREBASE_SETUP.md fájl ismerteti.</p>";
-    html += '<div class="account-preview"><span>♙</span><div><strong>' + escapeHtml(state.name) + '</strong><small>A jelenlegi haladás ezen a böngészőn mentődik.</small></div></div>';
-    html += '<p class="small-note">A fiók még nincs aktiválva. A Firebase beállításáig vendég módban használhatod a leckéket.</p>';
+    html += "<h2>A fiók szolgáltatás beállítása</h2><p class=\"modal-intro\">Az AngolKaland most Appwrite Cloud Free-re készül. A projektazonosító még nincs megadva a <code>src/config.js</code> fájlban. A leckék vendég módban továbbra is használhatók, és a haladás ezen a böngészőn mentődik.</p>";
+    html += '<div class="account-preview"><span>♙</span><div><strong>' + escapeHtml(state.name) + '</strong><small>Helyi tanulói profil</small></div></div>';
+    html += '<p class="small-note">A fiókok és a több eszköz közötti szinkronizálás az Appwrite projekt csatlakoztatása után lesz aktív.</p>';
   } else if (currentUser) {
     html += "<h2>Üdv újra!</h2><p>" + escapeHtml(currentUser.email || "Bejelentkezve") + '</p><p class="small-note">A tanulási haladás ehhez a fiókhoz szinkronizálódik.</p><button class="primary-action wide" id="signout">Kijelentkezés</button>';
   } else {
-    html += "<h2>" + (authMode === "signup" ? "Új tanulói fiók" : "Belépés") + "</h2>";
-    html += '<div class="switcher"><button id="signup-tab" class="' + (authMode === "signup" ? "selected" : "") + '">Regisztráció</button><button id="signin-tab" class="' + (authMode === "signin" ? "selected" : "") + '">Belépés</button></div>';
-    html += '<form id="auth-form"><label>E-mail cím<input name="email" type="email" autocomplete="email" required></label>';
-    html += '<label>Jelszó<input name="password" type="password" minlength="8" autocomplete="' + (authMode === "signup" ? "new-password" : "current-password") + '" required></label>';
-    if (authMode === "signup") {
-      html += '<label>Megjelenő név<input name="name" maxlength="32" value="' + escapeHtml(state.name) + '" autocomplete="nickname" required></label>';
+    html += "<h2>" + (recoveryMode ? "Jelszó visszaállítása" : authMode === "signup" ? "Új tanulói fiók" : "Belépés") + "</h2>";
+    if (!recoveryMode) {
+      html += '<div class="switcher"><button id="signup-tab" class="' + (authMode === "signup" ? "selected" : "") + '">Regisztráció</button><button id="signin-tab" class="' + (authMode === "signin" ? "selected" : "") + '">Belépés</button></div>';
     }
-    html += '<button class="primary-action wide" type="submit">' + (authMode === "signup" ? "Fiók létrehozása" : "Belépés") + '</button>';
-    if (authMode === "signin") html += '<button class="text-action" type="button" id="password-reset">Elfelejtett jelszó?</button>';
+    html += '<form id="auth-form">';
+    if (recoveryMode) {
+      html += '<label>E-mailben kapott 6 számjegyű kód<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>';
+      html += '<label>Új jelszó<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>';
+    } else {
+      html += '<label>E-mail cím<input name="email" type="email" autocomplete="email" required></label>';
+      html += '<label>Jelszó<input name="password" type="password" minlength="8" autocomplete="' + (authMode === "signup" ? "new-password" : "current-password") + '" required></label>';
+      if (authMode === "signup") {
+        html += '<label>Megjelenő név<input name="name" maxlength="32" value="' + escapeHtml(state.name) + '" autocomplete="nickname" required></label>';
+      }
+    }
+    html += '<button class="primary-action wide" type="submit">' + (recoveryMode ? "Jelszó mentése" : authMode === "signup" ? "Fiók létrehozása" : "Belépés") + '</button>';
+    if (authMode === "signin" && !recoveryMode) html += '<button class="text-action" type="button" id="password-reset">Elfelejtett jelszó?</button>';
+    if (recoveryMode) html += '<button class="text-action" type="button" id="cancel-recovery">Vissza a belépéshez</button>';
     html += '<p id="auth-message" class="small-note" role="status" aria-live="polite"></p></form>';
   }
   content.innerHTML = html;
   dialog.showModal();
 
   $("#auth-close").addEventListener("click", () => dialog.close());
-  $("#signup-tab")?.addEventListener("click", () => { authMode = "signup"; dialog.close(); showAuth(); });
-  $("#signin-tab")?.addEventListener("click", () => { authMode = "signin"; dialog.close(); showAuth(); });
+  $("#signup-tab")?.addEventListener("click", () => { authMode = "signup"; recoveryMode = false; dialog.close(); showAuth(); });
+  $("#signin-tab")?.addEventListener("click", () => { authMode = "signin"; recoveryMode = false; dialog.close(); showAuth(); });
+  $("#cancel-recovery")?.addEventListener("click", () => { recoveryMode = false; dialog.close(); showAuth(); });
 
   $("#signout")?.addEventListener("click", async () => {
     try {
-      await firebaseModules.signOut(firebaseAuth);
+      await appwriteAccount.deleteSession({ sessionId: "current" });
+      currentUser = null;
+      activeStorageKey = "angolkaland-progress";
+      state = loadState(activeStorageKey);
       dialog.close();
+      render();
     } catch (error) {
-      toast(firebaseAuthError(error));
+      toast(appwriteAuthError(error));
     }
   });
 
@@ -749,65 +755,82 @@ function showAuth() {
       return;
     }
     try {
-      const api = await ensureFirebase();
-      await api.sendPasswordResetEmail(firebaseAuth, email);
-      message.textContent = "Elküldtük a jelszó-visszaállító e-mailt. Nézd meg a beérkező leveleidet.";
+      const api = await ensureAppwrite();
+      const token = await appwriteAccount.createRecoveryOTP({ email });
+      recoveryUserId = token.userId;
+      recoveryMode = true;
+      dialog.close();
+      showAuth();
+      $("#auth-message").textContent = "Ha létezik fiók ezzel az e-mail-címmel, elküldtük a visszaállító kódot.";
     } catch (error) {
-      message.textContent = firebaseAuthError(error);
+      message.textContent = appwriteAuthError(error);
     }
   });
 
   $("#auth-form")?.addEventListener("submit", async event => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const email = String(form.get("email") || "").trim();
-    const password = String(form.get("password") || "");
-    const name = String(form.get("name") || state.name || "Kalandor").trim().slice(0, 32);
     const message = $("#auth-message");
     const submit = $('button[type="submit"]', event.currentTarget);
     message.textContent = "Kapcsolódás…";
     submit.disabled = true;
     try {
-      const api = await ensureFirebase();
-      let credential;
+      const api = await ensureAppwrite();
+      if (recoveryMode) {
+        const code = String(form.get("code") || "").trim();
+        const password = String(form.get("password") || "");
+        await appwriteAccount.updateRecoveryOTP({
+          userId: recoveryUserId,
+          secret: code,
+          password
+        });
+        recoveryMode = false;
+        recoveryUserId = "";
+        authMode = "signin";
+        dialog.close();
+        showAuth();
+        $("#auth-message").textContent = "A jelszavad frissült. Most már bejelentkezhetsz.";
+        return;
+      }
+
+      const email = String(form.get("email") || "").trim();
+      const password = String(form.get("password") || "");
+      const name = String(form.get("name") || state.name || "Kalandor").trim().slice(0, 32);
       if (authMode === "signup") {
-        credential = await api.createUserWithEmailAndPassword(firebaseAuth, email, password);
-        await api.updateProfile(credential.user, { displayName: name });
-      } else {
-        credential = await api.signInWithEmailAndPassword(firebaseAuth, email, password);
+        await appwriteAccount.create({
+          userId: api.ID.unique(),
+          email,
+          password,
+          name
+        });
       }
-      currentUser = credential.user;
-      activeStorageKey = `angolkaland-progress-${currentUser.uid}`;
+      await appwriteAccount.createEmailPasswordSession({ email, password });
+      currentUser = await appwriteAccount.get();
+      activeStorageKey = \`angolkaland-progress-\${currentUser.$id}\`;
       state = loadState(activeStorageKey);
-      state.name = currentUser.displayName || name || state.name;
-      try {
-        await cloudLoad();
-      } catch (syncError) {
-        console.warn("Initial progress sync failed:", syncError);
-        toast("A belépés sikerült, de a haladás szinkronizálása nem. A helyi mentés megmaradt.");
-      }
+      state.name = currentUser.name || name || state.name;
+      if (authMode === "signup") await cloudSave();
+      else await cloudLoad();
       saveState();
       dialog.close();
       render();
     } catch (error) {
-      message.textContent = firebaseAuthError(error);
+      message.textContent = appwriteAuthError(error);
       submit.disabled = false;
     }
   });
 }
 
 async function cloudLoad() {
-  if (!firebaseDb || !currentUser || !firebaseModules) return;
-  const profileRef = firebaseModules.doc(firebaseDb, "users", currentUser.uid);
-  const snapshot = await firebaseModules.getDoc(profileRef);
-  if (snapshot.exists()) {
-    const data = snapshot.data();
-    state.name = currentUser.displayName || data.displayName || state.name;
-    state.xp = Number(data.xp) || 0;
-    state.stages = data.stages || {};
-    state.completed = data.completed || {};
-    state.courseProgress = data.courseProgress || {};
-    state.lastDay = data.lastDay || "";
+  if (!appwriteAccount || !currentUser) return;
+  const prefs = await appwriteAccount.getPrefs();
+  if (prefs?.angolkalandVersion) {
+    state.name = currentUser.name || prefs.displayName || state.name;
+    state.xp = Number(prefs.xp) || 0;
+    state.stages = prefs.stages && typeof prefs.stages === "object" ? prefs.stages : {};
+    state.completed = prefs.completed && typeof prefs.completed === "object" ? prefs.completed : {};
+    state.courseProgress = prefs.courseProgress && typeof prefs.courseProgress === "object" ? prefs.courseProgress : {};
+    state.lastDay = prefs.lastDay || "";
     saveState();
   } else {
     await cloudSave();
@@ -815,48 +838,57 @@ async function cloudLoad() {
 }
 
 async function cloudSave() {
-  if (!firebaseDb || !currentUser || !firebaseModules) return;
-  const profileRef = firebaseModules.doc(firebaseDb, "users", currentUser.uid);
-  await firebaseModules.setDoc(profileRef, {
+  if (!appwriteAccount || !currentUser) return;
+  const prefs = {
+    angolkalandVersion: 1,
     displayName: state.name,
     xp: state.xp,
     stages: state.stages,
     completed: state.completed,
     courseProgress: state.courseProgress,
-    lastDay: state.lastDay,
-    updatedAt: firebaseModules.serverTimestamp()
-  }, { merge: true });
+    lastDay: state.lastDay
+  };
+  const size = new TextEncoder().encode(JSON.stringify(prefs)).length;
+  if (size > 60000) throw new Error("A mentett haladás elérte a fiók 64 KB-os tárhelykorlátját.");
+  await appwriteAccount.updatePrefs({ prefs });
 }
 
 async function initAuth() {
-  if (!FIREBASE_CONFIGURED) return;
+  if (!APPWRITE_CONFIGURED) return;
   try {
-    const api = await ensureFirebase();
-    api.onAuthStateChanged(firebaseAuth, async user => {
-      currentUser = user || null;
-      activeStorageKey = user ? `angolkaland-progress-${user.uid}` : "angolkaland-progress";
+    await ensureAppwrite();
+    try {
+      currentUser = await appwriteAccount.get();
+      activeStorageKey = \`angolkaland-progress-\${currentUser.$id}\`;
       state = loadState(activeStorageKey);
-      if (currentUser) {
-        state.name = currentUser.displayName || state.name;
-        try {
-          await cloudLoad();
-        } catch (error) {
-          console.warn("Account progress could not be loaded:", error);
-          toast("A fiókba beléptél, de a tanulási adatok nem szinkronizálódtak.");
-        }
+      state.name = currentUser.name || state.name;
+      await cloudLoad();
+      saveState();
+      render();
+    } catch (error) {
+      currentUser = null;
+      activeStorageKey = "angolkaland-progress";
+      state = loadState(activeStorageKey);
+      if (error?.code !== 401 && error?.type !== "user_unauthorized") {
+        console.warn("Appwrite session could not be restored:", error);
       }
       saveState();
       render();
-    });
+    }
   } catch (error) {
-    console.warn("Firebase account service is not available:", error);
-    toast("A fiókszolgáltatás jelenleg nem érhető el. Vendég módban folytathatod.");
+    console.warn("Appwrite account service is not available:", error);
+    toast("A fiókszolgáltatás nem érhető el. Vendég módban folytathatod.");
   }
 }
 
 render();
 initAuth();
 if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline cache registration failed:", error));
+  });
+}
+
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline cache registration failed:", error));
   });
