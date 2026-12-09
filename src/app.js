@@ -165,7 +165,7 @@ function render() {
 
   html += '  <section class="welcome-strip">';
   html += '    <div class="welcome-current"><span class="compass-mark">✥</span><div><small>JELENLEGI TANULÁSI ÚTVONAL</small><h2>' + escapeHtml(currentTrack.name) + '</h2><p>' + escapeHtml(currentTrack.description) + "</p></div></div>";
-  html += '    <div class="welcome-metrics"><div><strong>' + completed + '</strong><small>/ ' + COURSES.length + " KURZUS</small></div><div class=\"metric-divider\"></div><div><strong>' + rankName(state.xp) + '</strong><small>JELENLEGI RANG</small></div></div>';
+  html += `    <div class="welcome-metrics"><div><strong>${completed}</strong><small>/ ${COURSES.length} KURZUS</small></div><div class="metric-divider"></div><div><strong>${rankName(state.xp)}</strong><small>JELENLEGI RANG</small></div></div>`;
   html += "  </section>";
 
   html += '  <section class="course-tools">';
