@@ -140,7 +140,7 @@ function render() {
   let html = "";
   html += '<header class="topbar">';
   html += '  <a class="brand" href="#" aria-label="AngolKaland kezdőlap">';
-  html += '    <span class="brand-seal"><span>A</span><i>✦</i></span>';
+  html += '    <img class="brand-logo" src="./favicon.svg" alt="AngolKaland emblem" width="58" height="58">';
   html += '    <span class="brand-copy"><strong>AngolKaland</strong><small>THE ENGLISH ADVENTURE SOCIETY · EST. 1905</small></span>';
   html += "  </a>";
   html += '  <nav class="top-actions" aria-label="Fő navigáció">';
