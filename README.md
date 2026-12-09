@@ -1,31 +1,24 @@
 # AngolKaland 🇭🇺🇬🇧
 
-A Hungarian-first English-learning app for adults who want calm, practical English lessons.
+A responsive, Hungarian-first English-learning PWA. The public GitHub Pages version is a multi-file JavaScript application, not a single HTML demo.
 
-## Current project status
+## Included
+- 32 activities across 14 game formats and 8 gradual learning stages (A1 to B2+ signposts).
+- Hungarian instructions, English listening through device speech, word choice, spelling and sentence-order games.
+- XP, local progress, skill-stage tracking and a patient progression gate: at least 3 sessions, 2 different days, 12 answers and 80% accuracy.
+- Mobile/desktop layout and an installable PWA shell.
+- Supabase email/password accounts and cloud progress integration, ready to connect.
 
-The current application source is provided as the **AngolKaland.zip** package in the project conversation. The full source package has not yet been committed into this GitHub repository, and no public production deployment is configured.
+## Public site
+GitHub Pages URL: https://yeoldmutantcarp.github.io/angolkaland/
 
-## Included in the source package
+## Connect real accounts
+1. Create a **dedicated Supabase project** for AngolKaland.
+2. Run `supabase/schema.sql` in its SQL Editor.
+3. Add your Project URL and publishable key to `src/config.js` (never use a service-role key in browser code).
+4. In Supabase Auth settings set the Site URL and allowed redirect URL to the GitHub Pages address.
+5. Commit the updated config. The app will show email registration/login and synchronise learner progress.
 
-- Responsive React application for phones, tablets and computers.
-- 32 activities using 14 game formats across 24 practical English skills.
-- Eight gradual stages from preparatory English through B2-level material.
-- XP, achievements, learner profile and saved learning state.
-- Supabase email/password authentication integration and PostgreSQL Row Level Security migration.
-- Installable PWA shell, offline-friendly lesson caching and optional speech playback.
+Without those keys, the public site stays in guest mode and saves progress only in that browser on that device. This avoids pretending local storage is a real account system.
 
-## Backend setup required for real accounts
-
-Before real accounts and cross-device progress can work, create a **dedicated Supabase project**, run the migration in `AngolKaland/supabase/migrations/`, and set these frontend environment variables in the hosting provider:
-
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_PUBLISHABLE_KEY`
-
-Never put a Supabase service-role key in browser code. The SQL migration applies ownership-based Row Level Security and keeps XP awarding server-side.
-
-## Patient learning progression
-
-XP alone does not advance a learner. Each level also requires demonstrated skill mastery: at least three attempts, practice on two different days, at least 12 answered questions and 80% accuracy. Earlier lessons remain available for revision, with no countdown timer pushing the learner forward.
-
-CEFR labels are approximate learning signposts, not formal certification.
+CEFR levels are friendly learning signposts, not formal certification. Learners can always revisit earlier activities.
