@@ -235,7 +235,7 @@ async function cloudLoad(){
 }
 async function cloudSave(){
  if(!supabase||!currentUser)return;
- const {error}=await supabase.from("profiles").upsert({id:currentUser.id,display_name:state.name,total_xp:state.xp,progress:{stages:state.stages,completed:state.completed}});
+ const {error}=await supabase.from("profiles").upsert({id:currentUser.id,display_name:state.name,progress:{stages:state.stages,completed:state.completed}});
  if(error)throw error;
 }
 async function initAuth(){
