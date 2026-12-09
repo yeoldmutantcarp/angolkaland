@@ -700,7 +700,7 @@ function showAuth() {
   let html = '<button class="modal-close" id="auth-close" aria-label="Bezárás">×</button>';
   html += '<div class="eyebrow">ANGOLKALAND-FIÓK</div>';
   if (!ready) {
-    html += "<h2>A fiók szolgáltatás beállítása</h2><p class=\"modal-intro\">Az AngolKaland most Appwrite Cloud Free-re készül. A projektazonosító még nincs megadva a <code>src/config.js</code> fájlban. A leckék vendég módban továbbra is használhatók, és a haladás ezen a böngészőn mentődik.</p>";
+    html += "<h2>A fiók szolgáltatás beállítása</h2><p class=\"modal-intro\">Az AngolKaland Appwrite Cloud Free-t használ. A projektazonosító még nincs megadva a <code>src/config.js</code> fájlban. A beállítás lépései itt találhatók: <a href=\"https://github.com/yeoldmutantcarp/angolkaland/blob/main/APPWRITE_SETUP.md\" target=\"_blank\" rel=\"noopener\">Appwrite setup guide</a>. Addig a leckék vendég módban használhatók, és a haladás ezen a böngészőn mentődik.</p>";
     html += '<div class="account-preview"><span>♙</span><div><strong>' + escapeHtml(state.name) + '</strong><small>Helyi tanulói profil</small></div></div>';
     html += '<p class="small-note">A fiókok és a több eszköz közötti szinkronizálás az Appwrite projekt csatlakoztatása után lesz aktív.</p>';
   } else if (currentUser) {
