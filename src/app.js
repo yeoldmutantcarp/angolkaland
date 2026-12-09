@@ -796,7 +796,9 @@ function showAuth() {
       const email = String(form.get("email") || "").trim();
       const password = String(form.get("password") || "");
       const name = String(form.get("name") || state.name || "Kalandor").trim().slice(0, 32);
-      if (authMode === "signup") {
+      const creatingAccount = authMode === "signup";
+      const guestProgress = { ...state };
+      if (creatingAccount) {
         await appwriteAccount.create({
           userId: api.ID.unique(),
           email,
@@ -807,9 +809,9 @@ function showAuth() {
       await appwriteAccount.createEmailPasswordSession({ email, password });
       currentUser = await appwriteAccount.get();
       activeStorageKey = `angolkaland-progress-${currentUser.$id}`;
-      state = loadState(activeStorageKey);
+      state = creatingAccount ? guestProgress : loadState(activeStorageKey);
       state.name = currentUser.name || name || state.name;
-      if (authMode === "signup") await cloudSave();
+      if (creatingAccount) await cloudSave();
       else await cloudLoad();
       saveState();
       dialog.close();
