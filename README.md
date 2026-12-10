@@ -38,3 +38,7 @@ Run `npm install`, then `npm run verify`. The curriculum checker verifies course
 - Vercel: https://angolkaland.vercel.app
 
 CEFR labels are teaching signposts, not formal certifications. Completing an app cannot guarantee fluency; learners should also use English with real people.
+
+## Vercel deployment
+
+The `angolkaland` Vercel project is connected to this GitHub repository. Its production build uses Vite (`npm run build`) and publishes the `dist` directory.
