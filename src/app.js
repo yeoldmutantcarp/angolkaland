@@ -16,7 +16,7 @@ const INITIAL = {
 };
 let appwriteAccount = null;
 let appwriteSdk = null;
-let recoveryUserId = "";
+let recoveryTokenId = "";
 let recoveryMode = false;
 let currentUser = null;
 let activeStorageKey = "angolkaland-progress";
@@ -297,8 +297,7 @@ function showCourse(courseId) {
 }
 
 function openLesson(course, lessonIndex) {
-  currentCourse = course;
-  currentLessonIndex = lessonIndex;
+  currentCourse = course;  currentLessonIndex = lessonIndex;
   const lesson = course.lessons[lessonIndex];
   const progress = progressForLesson(course.id, lessonIndex);
   const dialog = $("#activity-dialog");
@@ -597,8 +596,7 @@ function startSpeechInput() {
 }
 
 function submitConversationReply() {
-  if (!conversationSession || conversationSession.waitingForNext) return;
-  const turn = conversationSession.lesson.conversation[conversationSession.turn];
+  if (!conversationSession || conversationSession.waitingForNext) return;  const turn = conversationSession.lesson.conversation[conversationSession.turn];
   const input = $("#conversation-answer");
   const answer = input?.value || "";
   const feedback = $("#conversation-feedback");
@@ -757,7 +755,7 @@ function showAuth() {
     try {
       const api = await ensureAppwrite();
       const token = await appwriteAccount.createRecoveryOTP({ email });
-      recoveryUserId = token.userId;
+      recoveryTokenId = token.$id;
       recoveryMode = true;
       dialog.close();
       showAuth();
@@ -780,12 +778,12 @@ function showAuth() {
         const code = String(form.get("code") || "").trim();
         const password = String(form.get("password") || "");
         await appwriteAccount.updateRecoveryOTP({
-          userId: recoveryUserId,
+          tokenId: recoveryTokenId,
           secret: code,
           password
         });
         recoveryMode = false;
-        recoveryUserId = "";
+        recoveryTokenId = "";
         authMode = "signin";
         dialog.close();
         showAuth();
