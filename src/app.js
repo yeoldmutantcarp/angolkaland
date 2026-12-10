@@ -1,3 +1,4 @@
+import { Client, Account, ID } from "appwrite";
 import { APPWRITE_ENDPOINT, APPWRITE_PROJECT_ID, APPWRITE_CONFIGURED } from "./config.js";
 import { COURSES, TRACKS, findCourse } from "./curriculum.js";
 import {
@@ -667,28 +668,33 @@ async function finishConversation() {
 
 function appwriteAuthError(error) {
   const code = error?.type || error?.code || "";
+  const rawMessage = String(error?.message || "");
   const messages = {
-    user_already_exists: "Ehhez az e-mail-címhez már tartozik fiók. Próbálj belépni.",
+    user_already_exists: "Ehhez az e-mail-címhez már tartozik fiók. Válts a Belépés fülre.",
     user_invalid_credentials: "Az e-mail-cím vagy a jelszó nem megfelelő.",
+    user_not_found: "Nem található ilyen fiók. Előbb válaszd a Regisztráció lehetőséget.",
     user_invalid_email: "Ez az e-mail-cím nem tűnik érvényesnek.",
     user_password_too_short: "Válassz legalább 8 karakteres jelszót.",
     user_invalid_token: "A kód helytelen vagy lejárt. Kérj egy új kódot.",
     general_rate_limit_exceeded: "Túl sok próbálkozás történt. Próbáld meg később.",
-    general_argument_invalid: "Ellenőrizd a megadott adatokat, majd próbáld újra."
+    general_argument_invalid: "Ellenőrizd a megadott adatokat, majd próbáld újra.",
+    project_not_found: "Az Appwrite projekt nem található. Ellenőrizni kell a projektazonosítót és a régiót."
   };
-  return messages[code] || error?.message || "Nem sikerült a művelet. Próbáld újra.";
+  if (/failed to fetch|networkerror|load failed|cors/i.test(rawMessage)) {
+    return "Nem érhető el az Appwrite szolgáltatás. Ellenőrizd, hogy az Appwrite Apps között engedélyezve van-e pontosan az angolkaland.vercel.app cím, és hogy a projekt Sydney régióban van-e.";
+  }
+  return messages[code] || (rawMessage ? `${rawMessage}${code ? ` (${code})` : ""}` : "Nem sikerült a művelet. Próbáld újra.");
 }
 
-async function ensureAppwrite() {
+function ensureAppwrite() {
   if (appwriteAccount && appwriteSdk) return appwriteSdk;
   if (!APPWRITE_CONFIGURED) throw new Error("Az Appwrite projekt még nincs konfigurálva.");
-  const sdk = await import("https://cdn.jsdelivr.net/npm/appwrite@29.0.0/+esm");
-  const client = new sdk.Client()
+  const client = new Client()
     .setEndpoint(APPWRITE_ENDPOINT)
     .setProject(APPWRITE_PROJECT_ID);
-  appwriteAccount = new sdk.Account(client);
-  appwriteSdk = sdk;
-  return sdk;
+  appwriteAccount = new Account(client);
+  appwriteSdk = { ID };
+  return appwriteSdk;
 }
 
 function showAuth() {
@@ -791,7 +797,7 @@ function showAuth() {
         return;
       }
 
-      const email = String(form.get("email") || "").trim();
+      const email = String(form.get("email") || "").trim().toLowerCase();
       const password = String(form.get("password") || "");
       const name = String(form.get("name") || state.name || "Kalandor").trim().slice(0, 32);
       const creatingAccount = authMode === "signup";
@@ -809,12 +815,23 @@ function showAuth() {
       activeStorageKey = `angolkaland-progress-${currentUser.$id}`;
       state = creatingAccount ? guestProgress : loadState(activeStorageKey);
       state.name = currentUser.name || name || state.name;
-      if (creatingAccount) await cloudSave();
-      else await cloudLoad();
       saveState();
+
+      // A successful Appwrite session must not be reported as a failed login
+      // just because the optional progress sync is temporarily unavailable.
       dialog.close();
       render();
+      try {
+        if (creatingAccount) await cloudSave();
+        else await cloudLoad();
+        saveState();
+        render();
+      } catch (syncError) {
+        console.error("Appwrite progress sync failed after successful sign-in:", syncError);
+        toast("Sikeresen bejelentkeztél. A haladás felhőszinkronja most átmenetileg nem sikerült.");
+      }
     } catch (error) {
+      console.error("Appwrite authentication failed:", error);
       message.textContent = appwriteAuthError(error);
       submit.disabled = false;
     }
